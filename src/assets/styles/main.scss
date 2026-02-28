@@ -1,0 +1,167 @@
+@use 'variables' as *;
+@use 'reset';
+
+// ─── Global layout ────────────────────────────────────────────────────────────
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  color: $color-text-primary;
+  background-color: $color-bg;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+// ─── Reusable card surface ────────────────────────────────────────────────────
+.card {
+  background: $color-surface;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  border: 1px solid $color-border;
+
+  &__header {
+    padding: $spacing-md $spacing-lg;
+    border-bottom: 1px solid $color-border;
+
+    h2, h3 {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+    }
+  }
+
+  &__body {
+    padding: $spacing-lg;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+}
+
+// ─── Form base styles ─────────────────────────────────────────────────────────
+.form-label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-xs;
+}
+
+.form-input {
+  width: 100%;
+  padding: $spacing-sm $spacing-md;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  background: $color-surface;
+  transition: border-color $transition-fast;
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+  }
+}
+
+textarea.form-input {
+  resize: vertical;
+  min-height: 80px;
+}
+
+// ─── Form utilities ──────────────────────────────────────────────────────────
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-md;
+}
+
+.checkbox-group {
+  display: flex;
+  gap: $spacing-lg;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  cursor: pointer;
+
+  input[type='checkbox'] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: $color-primary;
+  }
+}
+
+// ─── Primary button ───────────────────────────────────────────────────────────
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  transition: background-color $transition-fast;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  &--primary {
+    background: $color-primary;
+    color: #fff;
+    padding: $spacing-md;
+
+    &:hover {
+      background: $color-primary-hover;
+    }
+  }
+
+  &--ghost {
+    border: 1px solid $color-border;
+    color: $color-text-secondary;
+
+    &:hover {
+      background: $color-bg;
+    }
+  }
+
+  &--light {
+    background: $color-surface;
+    border: 1px solid $color-border;
+    color: $color-text-primary;
+
+    &:hover {
+      background: $color-bg;
+    }
+  }
+
+  &--secondary {
+    background: $color-bg;
+    color: $color-text-primary;
+
+    &:hover {
+      background: $color-border;
+    }
+  }
+
+  &--danger {
+    color: $color-error;
+    border: 1px solid $color-error;
+
+    &:hover {
+      background: rgba($color-error, 0.05);
+    }
+  }
+}
